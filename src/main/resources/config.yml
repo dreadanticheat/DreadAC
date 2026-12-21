@@ -1,0 +1,104 @@
+# DreadAC configuration
+# Edit values, then run /dread reload to apply them.
+
+# How checks react to game modes and attributes.
+behavior:
+  # Checks only run in these game modes. Players with dreadac.bypass are always skipped.
+  # Add CREATIVE or SPECTATOR here if you want checks to run there too.
+  active-gamemodes:
+    - SURVIVAL
+    - ADVENTURE
+  # Movement speed, jump strength, entity/block interaction range, knockback resistance,
+  # step height and potion effects widen detection limits instead of flagging.
+  respect-attributes: true
+  # Minimum time between two flags for the same module and player.
+  flag-cooldown-ms: 1500
+
+# Every module has its own section under "checks".
+# Each module has:
+#   enabled: true/false
+#   min-violations: number of detections before a flag (can be edited in /dread gui)
+#   punishments: list of kick/ban rules (editable in /dread gui with right click)
+#   tuning values: thresholds used by the detector, filled in on first start
+# You can also set an optional "gamemodes:" list per check to override behavior.active-gamemodes.
+
+checks:
+  reach:
+    enabled: true
+    # Maximum allowed attack distance in blocks. Legit vanilla reach is about 3.0.
+    max-reach: 3.1
+    # Extra distance added from the attacker's ping, capped by ping-buffer-max.
+    ping-buffer: 0.25
+    ping-buffer-max: 0.4
+    # Detections needed before a flag is announced.
+    min-violations: 2
+    # Punishments run when the violation level (VL) reaches "violations".
+    # action: kick or ban. duration (ban only): 30d, 12h, 5m, 30s or perm.
+    # reason supports %check% and %player%.
+    punishments:
+      - violations: 2
+        action: kick
+        duration: ""
+        reason: "Unfair reach"
+  aimbot:
+    enabled: true
+    # Maximum angle (degrees) between the look direction and the victim while hitting.
+    max-angle: 70.0
+    min-violations: 2
+    punishments:
+      - violations: 3
+        action: kick
+        duration: ""
+        reason: "Unfair aim"
+  velocity:
+    enabled: true
+    # Minimum horizontal knockback speed (blocks per tick) before a hit is checked.
+    min-knockback: 0.2
+    # Minimum percentage of expected knockback movement that is accepted (0.0 - 1.0).
+    min-percent: 0.35
+    min-violations: 2
+    punishments:
+      - violations: 3
+        action: kick
+        duration: ""
+        reason: "Unfair knockback"
+  killaura:
+    enabled: true
+    min-violations: 2
+    punishments:
+      - violations: 5
+        action: ban
+        duration: "30d"
+        reason: "Killaura"
+  # Every other check is listed here too and gets its own "min-violations",
+  # tuning values and "punishments: []" added on first start.
+
+# A violation level resets after this many seconds without a new violation.
+violation-reset-seconds: 15
+
+alerts:
+  # Send a short alert to admins when a player joins.
+  announce-join: true
+
+vpn:
+  enabled: true
+  # Check players automatically when they join.
+  check-on-join: true
+  # Raise an alert when a player uses a VPN or proxy.
+  alert: true
+  # Minutes to cache a lookup result per player.
+  cache-minutes: 60
+  # Also flag hosting and data center IPs. Many VPNs use these IPs.
+  flag-hosting: true
+  # Also ask ip-api.com (free, HTTP) and combine both answers.
+  use-second-source: true
+  # proxycheck.io API key. Leave empty to use the free, rate-limited lookup.
+  api-key: ""
+  # %ip% and %key% are replaced at runtime.
+  api-url: "https://proxycheck.io/v2/%ip%?key=%key%&vpn=1&asn=1"
+
+logs:
+  # Write every flag to plugins/DreadAC/logs/flags.log.
+  enabled: true
+  # Maximum flags kept in memory per player.
+  memory-limit: 50

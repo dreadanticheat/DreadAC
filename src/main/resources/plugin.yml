@@ -1,0 +1,53 @@
+name: DreadAC
+version: 1.0.0
+main: com.dreadac.DreadAC
+api-version: '1.13'
+author: DreadAC
+description: Free, open-source Minecraft anticheat for 1.8.x to 26.x with reach, aim, velocity, VPN and launcher detection.
+website: https://github.com/DreadAC
+commands:
+  dread:
+    description: DreadAC main command. Use /dread help.
+    usage: /dread help
+    aliases: [dreadac, ac]
+    permission: dreadac.help
+permissions:
+  dreadac.*:
+    description: Gives every DreadAC permission.
+    default: op
+    children:
+      dreadac.alerts: true
+      dreadac.profile: true
+      dreadac.logs: true
+      dreadac.vpn: true
+      dreadac.reload: true
+      dreadac.help: true
+      dreadac.version: true
+      dreadac.gui: true
+  dreadac.alerts:
+    description: Toggle live DreadAC flag alerts.
+    default: op
+  dreadac.profile:
+    description: View a player's client profile.
+    default: op
+  dreadac.logs:
+    description: View recent flags for a player.
+    default: op
+  dreadac.vpn:
+    description: Check a player's VPN or proxy status.
+    default: op
+  dreadac.reload:
+    description: Reload the DreadAC configuration.
+    default: op
+  dreadac.help:
+    description: Use /dread and list its commands.
+    default: op
+  dreadac.version:
+    description: Show the installed DreadAC version.
+    default: op
+  dreadac.gui:
+    description: Open the DreadAC config GUI.
+    default: op
+  dreadac.bypass:
+    description: Players with this permission are never flagged.
+    default: op
